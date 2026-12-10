@@ -1,0 +1,37 @@
+Web scraping is the automated process of extracting data from websites and converting unstructured HTML content into structured formats like JSON, CSV, or database tables.
+
+How Web Scraping Works (3-Step Pipeline)
+
+1. Fetch (Request): A script sends an HTTP GET request to a target URL (acting like a browser) and downloads the raw HTML, JSON, or media content.
+2. Parse (Extract): A parser reads the HTML DOM tree (using CSS selectors or XPath) to isolate specific elements like product prices, titles, links, or article text.
+3. Store / Clean: The extracted data is cleaned, validated, and saved into a structured format (CSV, JSON, MySQL, or vector embeddings for RAG pipelines).
+
+Common Tools & Approaches (Python)
+
+
+Approach	Popular Tools	Best Used For
+Static HTML Scraping	requests + BeautifulSoup4	Fast scraping when data is already present in the initial HTML response.
+Browser Automation	Playwright, Selenium	Dynamic websites where content loads via JavaScript, scrolling, or clicks.
+Large-Scale Crawling	Scrapy	Crawling hundreds of pages asynchronously with built-in pipelines and retries.
+
+
+Quick Python Example (requests + BeautifulSoup)
+
+python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+
+# Extract the main heading
+heading = soup.find("h1").text
+print(heading)
+Use code with caution.
+
+Key Caveats & Best Practices
+
+• Check robots.txt and Terms of Service: Respect site rules on which paths bots are allowed to access.
+• Rate Limiting: Add delays (time.sleep) between requests so you do not overload the server or get your IP blocked.
+• Prefer Official APIs: If a website offers a public API, use it instead of scraping HTML—it is faster, cleaner, and less likely to break when the UI changes.
