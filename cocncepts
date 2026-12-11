@@ -35,3 +35,190 @@ Key Caveats & Best Practices
 • Check robots.txt and Terms of Service: Respect site rules on which paths bots are allowed to access.
 • Rate Limiting: Add delays (time.sleep) between requests so you do not overload the server or get your IP blocked.
 • Prefer Official APIs: If a website offers a public API, use it instead of scraping HTML—it is faster, cleaner, and less likely to break when the UI changes.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Pega Constellation (Most Common)
+
+This is a modern, React-based UI architecture used by Pega (an enterprise software platform) to build web applications.
+• How it works: Instead of the server sending finished HTML pages, Pega sends raw JSON data through a REST API (called the DX API).
+• React's role: A React engine running in the browser reads that JSON data and automatically renders the buttons, forms, and layouts on the screen. Developers can also write custom React components to add new features.
+
+Pega Constellation is a modern frontend system where a React app in the browser turns simple data from a server into a fast, interactive website.
+Think of it like ordering food from a restaurant:
+• The Old Way (Traditional HTML): The kitchen cooks the entire meal, plates it, and delivers the whole plate every time you ask for a tiny side of ketchup. It is slow and heavy.
+• The Constellation Way (React + JSON): The kitchen just sends you the raw ingredients in small packets (called JSON data). A chef right at your table (React in your browser) instantly puts the ingredients together and updates only the part of the plate you are eating.
+
+The 3 Main Parts
+
+1. The Backend (Pega Server): Holds all the business rules, workflows, and customer data. It doesn't worry about colors, buttons, or layouts.
+2. The Messenger (DX API): A bridge that carries lightweight data (JSON) back and forth between the server and your screen.
+3. The Frontend (React): Runs inside your web browser. It reads the data from the messenger and draws the buttons, forms, and tables on the screen without ever needing to reload the whole page.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+debounce
+
+What is Debouncing in JavaScript?
+
+Debouncing is a technique that delays running a function until a user stops triggering an event for a set amount of time.
+Think of an elevator door: Every time someone walks in, the door resets its timer and waits another 3 seconds before closing. It only closes once people stop walking in for a full 3 seconds.
+
+Why You Need It
+
+Without debouncing, events like typing in a search box or resizing a window can fire a function dozens of times per second, slowing down your app or spamming your backend API.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+redux
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+mui
+Material UI (MUI)
+
+A React component library that provides ready-made UI components for building web
+responsive means websites adjust according to the screen size
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. Fetch API
+JavaScript provides fetch() to send API requests.
+Example: Getting users from a backend.
+
+6. What is Axios?
+Axios is a popular library used to make API requests.
+First install it:
+npm install axios
+
+Fetch vs Axios
+
+Fetch	                                        Axios
+Built into JavaScript                  	External library
+Needs response.json()                  	Automatically parses JSON
+Does not reject on HTTP 404/500	          Rejects on unsuccessful HTTP status
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Constilation in react
+
+Pega Constellation (Most Common)
+
+This is a modern, React-based UI architecture used by Pega (an enterprise software platform) to build web applications.
+• How it works: Instead of the server sending finished HTML pages, Pega sends raw JSON data through a REST API (called the DX API).
+• React's role: A React engine running in the browser reads that JSON data and automatically renders the buttons, forms, and layouts on the screen. 
+  Developers can also write custom React components to add new features.
+
+
+Pega Constellation is a modern frontend system where a React app in the browser turns simple data from a server into a fast, interactive website.
+Think of it like ordering food from a restaurant:
+• The Old Way (Traditional HTML): The kitchen cooks the entire meal, plates it, and delivers the whole plate every time you ask for a tiny side of ketchup. It is slow and heavy.
+• The Constellation Way (React + JSON): The kitchen just sends you the raw ingredients in small packets (called JSON data). A chef right at your table (React in your browser) instantly puts the ingredients together and updates only the part of the plate you are eating.
+
+The 3 Main Parts
+
+1. The Backend (Pega Server): Holds all the business rules, workflows, and customer data. It doesn't worry about colors, buttons, or layouts.
+2. The Messenger (DX API): A bridge that carries lightweight data (JSON) back and forth between the server and your screen.
+3. The Frontend (React): Runs inside your web browser. It reads the data from the messenger and draws the buttons, forms, and tables on the screen without ever needing to reload the whole page.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+differenc between jwt authenticatuoion and session
+
+Session authentication stores user login state on the server using a session ID cookie, while JWT (JSON Web Token) authentication stores all user data inside a signed, self-contained token on the client.
+Both methods prove to a backend server that a user is logged in, so they don't have to re-enter their password on every click. However, they handle where that proof lives very differently.
+
+Quick Comparison
+
+
+Feature	Session Authentication	JWT Authentication
+Where data is stored	On the server (database or memory like Redis)	On the client (browser localStorage or cookie)
+Server State	Stateful (server tracks active users)	Stateless (server stores nothing about sessions)
+How it works	Server gives the browser a random ID string	Server gives the browser a signed JSON object
+Logging out / Revoking	Easy (just delete the session from the server)	Harder (token stays valid until it expires)
+Best for	Traditional websites (e.g., standard Django templates)	Modern SPAs (React), mobile apps, and microservices
+
+
+1. Session Authentication (The Coat Check Ticket)
+
+Think of session authentication like checking your coat at a restaurant.
+1. You log in with your username and password.
+2. The server verifies you, saves your details in its database, and hands your browser a small ticket with a random Session ID (usually saved inside a browser cookie).
+3. On your next request, your browser automatically sends that cookie back. The server looks up the ID in its database to remember who you are.
+• Pros: Very secure and easy to control. If an account is compromised, you can instantly kick the user out by deleting their session from the server.
+• Cons: If your app grows to millions of users across multiple servers, every server has to constantly look up session IDs in a shared database, which adds extra work.
+
+2. JWT Authentication (The VIP Wristband)
+
+Think of JWT like getting a stamped VIP wristband at a concert.
+1. You log in with your username and password.
+2. Instead of saving anything in a database, the server creates a JWT—a small piece of JSON containing your user ID and an expiration time—and signs it with a secret cryptographic key.
+3. Your browser saves this token and sends it in the Authorization header with every API request.
+4. The server checks the signature using its secret key. If the signature is valid, it trusts the data inside the token without needing to check a database.
+• Pros: Great for decoupled frontends (like React talking to a REST API) and mobile apps where cookies can be tricky. It scales easily across multiple servers.
+• Cons: Because the server doesn't track tokens, you cannot easily cancel a single JWT before its expiration time expires.
+
+Which One Should You Choose?
+
+• Use Sessions if you are building a traditional server-rendered web app where the frontend and backend live together, and you need instant control over logging users out.
+• Use JWT if you are building a separate React frontend, a mobile app, or microservices that communicate through REST APIs.
+Are you implementing authentication for a specific project (like React + Django REST Framework), or preparing for interview questions? Let me know so I can walk you through the exact login flow or code setup.
+Try without personalization
+
+in session the user data will be syore in db and session id sent to the clinet or browser wheras in jwt receive scrediants store in a json with expiry time and with secret key and sent it to browser
+
+Yes, you nailed the core difference—just remember that JWTs are signed (not encrypted) with the secret key, so anyone can read the data inside them.
+Your mental model is spot-on. Here is a quick check of your summary with two small, important details to keep in mind:
+
+1. Session Flow (Your understanding: 100% accurate)
+
+• Server: Verifies credentials → saves user data in the database (or Redis) → generates a random Session ID.
+• Client: Receives only that random Session ID (usually inside a cookie).
+• Next Request: Browser sends the Session ID back, and the server looks up the user in the DB.
+
+2. JWT Flow (Your understanding: 95% accurate—one key tweak)
+
+• Server: Verifies credentials → creates a JSON payload (user ID, role, expiry time) → signs it using a secret key (creating a tamper-proof signature) → sends the whole token to the browser.
+• Client: Stores the JWT (in localStorage or an HttpOnly cookie) and sends it back in the Authorization header.
+
+
+1. Session Authentication (The Coat Check Ticket)
+
+Think of session authentication like checking your coat at a restaurant.
+1. You log in with your username and password.
+2. The server verifies you, saves your details in its database, and hands your browser a small ticket with a random Session ID (usually saved inside a browser cookie).
+3. On your next request, your browser automatically sends that cookie back. The server looks up the ID in its database to remember who you are.
+• Pros: Very secure and easy to control. If an account is compromised, you can instantly kick the user out by deleting their session from the server.
+• Cons: If your app grows to millions of users across multiple servers, every server has to constantly look up session IDs in a shared database, which adds extra work.
+
+2. JWT Authentication (The VIP Wristband)
+
+Think of JWT like getting a stamped VIP wristband at a concert.
+1. You log in with your username and password.
+2. Instead of saving anything in a database, the server creates a JWT—a small piece of JSON containing your user ID and an expiration time—and signs it with a secret cryptographic key.
+3. Your browser saves this token and sends it in the Authorization header with every API request.
+4. The server checks the signature using its secret key. If the signature is valid, it trusts the data inside the token without needing to check a database.
+• Pros: Great for decoupled frontends (like React talking to a REST API) and mobile apps where cookies can be tricky. It scales easily across multiple servers.
+• Cons: Because the server doesn't track tokens, you cannot easily cancel a single JWT before its expiration time expires.
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
