@@ -68,7 +68,20 @@ Why You Need It
 Without debouncing, events like typing in a search box or resizing a window can fire a function dozens of times per second, slowing down your app or spamming your backend API.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 redux
+Redux is a state management library used in React to manage shared application data in one central place.
 
+Imagine you are building an e-commerce application.
+- Navbar needs the cart count.
+- Product page needs to add items to the cart.
+- Cart page needs to display all items.
+- Checkout page needs the cart details.
+If we pass this data through multiple components using props, it becomes difficult to manage. This is called prop drilling.
+
+1. Store: Central place where application state is maintained.
+2. Action: Describes what happened, such as adding an item to the cart.
+3. Reducer: Function that determines how the state changes based on an action.
+4. Dispatch: Sends an action to the store.
+5. Selector: Used to read data from the store.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 mui
